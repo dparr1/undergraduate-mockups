@@ -1,0 +1,159 @@
+/* Additions for the static mock-up only. Colors follow the live theme (Carolina Blue #4b9cd3, link #007fae). */
+.mock-banner{background:#13294b;color:#fff;text-align:center;font-size:13px;padding:6px 12px}
+.mock-banner a{color:#9fd0f0;text-decoration:underline}
+/* dropdowns open on hover/focus without Bootstrap JS */
+@media (min-width:768px){
+ #menu-geography-main-menu>li.dropdown:hover>.dropdown-menu,
+ #menu-geography-main-menu>li.dropdown:focus-within>.dropdown-menu{display:block}
+ #menu-geography-main-menu .dropdown-menu{min-width:280px}
+ #menu-geography-main-menu .mock-has-sub{position:relative}
+ #menu-geography-main-menu .mock-has-sub>a:after{content:"\203A";float:right;margin-left:10px}
+ #menu-geography-main-menu .mock-has-sub>.mock-sub{display:none;position:absolute;left:100%;top:-6px;margin-left:0}
+ #menu-geography-main-menu .mock-has-sub:hover>.mock-sub,
+ #menu-geography-main-menu .mock-has-sub:focus-within>.mock-sub{display:block}
+}
+@media (max-width:767px){ .mock-sub{display:none} }
+/* section navigation in the sidebar */
+.mock-sectionnav .subpage-menu ul.children{padding-left:14px;margin:0;border-left:2px solid #e1e1e1;margin-left:15px}
+.mock-sectionnav .subpage-menu li a{padding:6px 12px;line-height:1.35}
+.mock-sectionnav .subpage-menu>li>a{font-weight:700}
+.mock-sectionnav .subpage-menu li.current_page_item>a{color:#4b9cd3;font-weight:700;background:#f5f5f5;border-left:3px solid #4b9cd3}
+.mock-sectionnav .subpage-menu li.current_page_ancestor>a{font-weight:700}
+/* link cards */
+.mock-cards{margin-top:10px;margin-bottom:10px}
+.mock-card{display:block;border:1px solid #e1e1e1;border-top:4px solid #4b9cd3;padding:14px 16px;margin-bottom:18px;min-height:96px;color:#222;background:#fff;transition:box-shadow .15s}
+.mock-card:hover,.mock-card:focus{box-shadow:0 2px 10px rgba(0,0,0,.12);text-decoration:none;color:#007fae}
+.mock-card strong{display:block;font-size:17px;color:#007fae;margin-bottom:4px}
+.mock-card span{display:block;color:#505962;font-size:14px}
+/* callouts */
+.mock-callout{background:#f5f5f5;border-left:4px solid #4b9cd3;padding:12px 18px;margin:20px 0}
+.mock-callout h3{margin-top:4px}
+.mock-draft{background:#fff8d6;border:1px dashed #c9a400;padding:10px 14px;margin:14px 0;font-size:14px;color:#5c4a00}
+.mock-draft-inline{background:#fff8d6;border:1px dashed #c9a400;padding:0 4px}
+.mock-person{overflow:hidden;margin:10px 0 18px}
+.mock-person img{float:left;width:110px;margin:0 16px 8px 0}
+.mock-video{position:relative;padding-bottom:56.25%;height:0;margin-bottom:18px}
+.mock-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.mock-compare th{width:20%}
+.mock-sequence td,.mock-sequence th{vertical-align:top!important}
+.mock-subhead td{background:#f5f5f5}
+.mock-tiles h3 img{width:48px;height:48px;vertical-align:middle;margin-right:6px}
+.mock-tiles .col-sm-6{margin-bottom:12px}
+.mock-sitemap li{margin:4px 0}
+main img.img-responsive{height:auto;margin-bottom:10px}
+img.alignleft{float:left;margin:0 16px 10px 0}
+blockquote footer{font-size:14px}
+.mock-cards{display:flex;flex-wrap:wrap}
+.mock-cards>[class*=col-]{float:none;display:flex}
+.mock-cards .mock-card{flex:1;text-decoration:none!important}
+.mock-card strong,.mock-card span{text-decoration:none}
+
+/* ---- Undergraduate mega menu (modeled on geog.psu.edu) ---- */
+#nav .navbar-container{position:relative}
+.mega-menu .mega-heading{margin:0 0 6px;font-size:16px;font-weight:700;line-height:1.3}
+.mega-menu .mega-heading a,.mega-menu h4.mega-heading a{padding:0!important;color:#9fd0f0!important;white-space:normal;background:none!important;display:inline!important}
+.mega-menu h4.mega-heading{font-size:14px;margin:0 0 4px}
+.mega-menu h4.mega-heading a{color:#fff!important}
+.mega-menu .mega-heading a:hover,.mega-menu .mega-heading a:focus{text-decoration:underline}
+.mega-menu .mega-links{list-style:none;padding:0;margin:0 0 14px}
+.mega-menu .mega-links li a{display:block;padding:3px 0!important;white-space:normal;font-size:13px;line-height:1.35;color:#e1e1e1!important;background:none!important}
+.mega-menu .mega-links li a:hover,.mega-menu .mega-links li a:focus{color:#fff!important;text-decoration:underline}
+.mega-menu .mega-top{border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:8px;margin-bottom:14px}
+.mega-menu .mega-top a{padding:0!important;color:#fff!important;font-weight:700;background:none!important;display:inline!important}
+.mega-menu .mega-col>.mega-heading{margin-top:0;margin-bottom:8px}
+.mega-menu .mega-col>.mega-heading+.mega-heading{margin-top:0}
+.mega-menu .mega-col>.mega-links+.mega-heading{margin-top:4px}
+.mega-menu .mega-col>h3.mega-heading{padding-bottom:6px}
+.mega-menu .mega-group{margin-bottom:6px}
+@media (min-width:768px){
+ #menu-geography-main-menu>li.mega{position:static}
+ #menu-geography-main-menu>li.mega>.mega-menu{left:15px;right:15px;width:auto;padding:20px 24px 10px;border-top:3px solid #4b9cd3}
+ .mega-menu .mega-cols{display:flex;gap:28px}
+ .mega-menu .mega-col{flex:1;min-width:0}
+ .mega-menu .mega-col-wide{flex:2}
+ .mega-menu .mega-subcols{columns:2;column-gap:24px}
+ .mega-menu .mega-group{break-inside:avoid}
+}
+@media (max-width:767px){
+ .navbar-collapse.in #menu-geography-main-menu>li.mega:hover>.mega-menu,
+ .navbar-collapse.in #menu-geography-main-menu>li.mega:focus-within>.mega-menu{display:block;position:static;float:none;padding:10px 15px}
+}
+
+/* photo cards (Study Abroad) */
+.mock-photo-cards{display:flex;flex-wrap:wrap;margin-top:10px}
+.mock-photo-cards>[class*=col-]{float:none;display:flex}
+.mock-photo-card{flex:1;display:block;border:1px solid #e1e1e1;margin-bottom:20px;background:#fff;color:#222;text-decoration:none!important;transition:box-shadow .15s}
+.mock-photo-card:hover,.mock-photo-card:focus{box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.mock-photo-card img,.mock-photo-placeholder{display:block;width:100%;height:170px;object-fit:cover;margin:0!important}
+.mock-photo-placeholder{background:#e1e1e1;color:#505962;font-size:13px;text-align:center;padding-top:62px;border-bottom:4px dashed #c9a400}
+.mock-photo-card strong{display:block;font-size:17px;color:#007fae;padding:12px 14px 4px}
+.mock-photo-card span{display:block;font-size:14px;color:#505962;padding:0 14px 14px;line-height:1.5}
+main .mock-photo-card img.img-responsive{height:170px;width:100%;object-fit:cover}
+
+.mock-credit{font-size:12px;color:#767676;line-height:1.5;margin-top:-4px}
+.mock-credit a{color:#767676}
+
+/* Minor requirement panel (replaces slide image) */
+.minor-panel{display:flex;flex-wrap:wrap;border:1px solid #e1e1e1;margin:10px 0 24px;background:#fff}
+.minor-panel-courses{flex:3 1 340px;padding:24px 24px 16px}
+.minor-panel-lead{font-size:16px;margin-bottom:12px}
+.minor-panel-list{list-style:none;margin:0;padding:12px 16px;background:#e8f2fa;border-left:4px solid #4b9cd3}
+.minor-panel-list li{padding:5px 0;line-height:1.4;border-bottom:1px solid rgba(75,156,211,.2)}
+.minor-panel-list li:last-child{border-bottom:0}
+.minor-panel-list span{display:inline-block;min-width:80px;font-weight:700;color:#13294b}
+.minor-panel-side{flex:2 1 220px;background:#13294b;color:#fff;padding:24px}
+.minor-panel-side h2{color:#fff;text-transform:uppercase;letter-spacing:.04em;font-weight:800;margin-top:0;font-size:26px;line-height:1.15}
+.minor-panel-side p{color:#dbe9f5;font-size:15px}
+.minor-panel-side .minor-panel-link a{color:#9fd0f0;font-weight:700}
+
+/* Major requirement panel */
+.major-panel .major-panel-h{color:#13294b;text-transform:uppercase;letter-spacing:.04em;font-size:17px;font-weight:800;margin:0 0 6px}
+.major-panel .minor-panel-list+.major-panel-h{margin-top:22px}
+.major-panel .major-panel-sub{margin:12px 0 6px;font-size:15px}
+.major-panel .major-panel-h+.major-panel-sub{margin-top:4px}
+.major-panel .minor-panel-list a{font-weight:700;color:#007fae;display:inline-block;min-width:80px}
+
+.major-panel .minor-panel-list a.inline{min-width:0;font-weight:inherit}
+.mock-intro{margin:0 0 22px}
+.mock-intro p{margin:0 0 10px}
+.mock-intro .mock-intro-lead{color:#13294b;font-weight:700;margin-top:16px}
+.mock-intro .mock-intro-lead:first-child{margin-top:0}
+
+/* Course list tables */
+main table.mock-course-table{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:16px}
+main table.mock-course-table th{text-transform:uppercase;font-weight:400;font-size:14px;letter-spacing:.03em;color:#444;border-bottom:1px solid #888;padding:8px 12px}
+main table.mock-course-table td{padding:8px 12px;border-top:0;vertical-align:top}
+main table.mock-course-table td:first-child,main table.mock-course-table th:first-child{width:30%;border-right:1px solid #888;white-space:nowrap}
+main table.mock-course-table td:first-child{font-weight:700}
+main table.mock-course-table td:first-child a{color:#13294b;text-decoration:none}
+main table.mock-course-table td:first-child a:hover{color:#007fae;text-decoration:underline}
+main table.mock-course-table tbody tr:nth-child(odd){background:#f1f1f1}
+
+main table.mock-course-table,main table.mock-course-table th,main table.mock-course-table td{font-family:inherit}
+
+/* Advising callout at top of major/minor pages */
+.mock-advising{background:#f4f8fb;border-left:5px solid #13294b;padding:14px 20px;margin:0 0 26px}
+.mock-advising p{margin:0 0 6px;font-size:16px;line-height:1.55}
+.mock-advising p:last-child{margin-bottom:0}
+.mock-advising .mock-advising-h{color:#13294b;text-transform:uppercase;letter-spacing:.04em;font-size:15px;font-weight:800;margin-bottom:6px}
+.mock-advising .mock-advising-note{font-size:14px;color:#444}
+
+/* Page header figures */
+main figure.mock-figure{margin:0 0 24px}
+main figure.mock-figure img.img-responsive{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+main figure.mock-figure figcaption{font-size:14px;line-height:1.5;color:#333;padding:8px 0 0;border-bottom:1px solid #ddd;padding-bottom:8px}
+main figure.mock-figure figcaption .mock-credit{display:inline;font-size:12px;color:#666;margin:0}
+
+main figure.mock-figure.mock-figure-natural img.img-responsive{aspect-ratio:auto;object-fit:initial}
+
+.mock-catalog{border:1px solid #c9dcec;border-left:5px solid #4b9cd3;padding:10px 16px;margin:-12px 0 26px;font-size:15px;line-height:1.6;background:#fff}
+.mock-catalog .mock-catalog-h{color:#13294b;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:13px;margin-right:6px}
+
+/* IDEAs in Action table */
+main table.mock-ideas-table td:first-child{width:34%}
+.mock-ideas-name{font-weight:normal;font-size:14px;color:#555}
+main table.mock-ideas-table td{line-height:1.7}
+main table.mock-ideas-table td a{white-space:nowrap}
+main table.mock-schedule td:nth-child(1),main table.mock-schedule td:nth-child(3){white-space:nowrap}
+.mega-menu .mega-top .mega-top-links{margin:6px 0 0;padding:0;list-style:none}
+.mega-menu .mega-top .mega-top-links a{font-weight:400!important;display:block!important}
