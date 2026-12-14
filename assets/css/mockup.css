@@ -157,3 +157,73 @@ main table.mock-ideas-table td a{white-space:nowrap}
 main table.mock-schedule td:nth-child(1),main table.mock-schedule td:nth-child(3){white-space:nowrap}
 .mega-menu .mega-top .mega-top-links{margin:6px 0 0;padding:0;list-style:none}
 .mega-menu .mega-top .mega-top-links a{font-weight:400!important;display:block!important}
+
+/* ---- UNC brand colors (identity.unc.edu/brand/color) ----
+   Navy #13294b, Carolina Blue #4b9cd3, Bolin Creek #2c5080,
+   Fordham Fountain #b7d7ed, Hyperlink Blue #007fae (links on white only).
+   Replaces the old theme green (#2c8445 / #1c9358) set inline on each page. */
+
+/* Title band (department name + search): Carolina Blue */
+/* Rotating header photos, tinted Carolina Blue so the band stays on brand and white text stays legible.
+   Crossfades every ~8s (32s cycle). Image credits are in each page's footer (.mock-photo-credit). */
+#abovefold,.abovefold{background:#4b9cd3!important;position:relative;isolation:isolate}
+#abovefold::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(75,156,211,.78),rgba(75,156,211,.78)),url(../images/page-minor-geography.jpg);background-position:center 35%;background-size:cover;background-repeat:no-repeat;animation:mock-header-rotate 32s infinite}
+@keyframes mock-header-rotate{
+ 0%,22%{background-image:linear-gradient(rgba(75,156,211,.78),rgba(75,156,211,.78)),url(../images/page-minor-geography.jpg);background-position:center 35%}
+ 25%,47%{background-image:linear-gradient(rgba(75,156,211,.78),rgba(75,156,211,.78)),url(../images/page-minor-gisci.jpg);background-position:center 40%}
+ 50%,72%{background-image:linear-gradient(rgba(75,156,211,.78),rgba(75,156,211,.78)),url(../images/page-geog-697.jpg);background-position:center 45%}
+ 75%,97%{background-image:linear-gradient(rgba(75,156,211,.78),rgba(75,156,211,.78)),url(../images/page-bs-sample-sequence.jpg);background-position:center 55%}
+ 100%{background-image:linear-gradient(rgba(75,156,211,.78),rgba(75,156,211,.78)),url(../images/page-minor-geography.jpg);background-position:center 35%}
+}
+@media (prefers-reduced-motion:reduce){#abovefold::before{animation:none}}
+#abovefold::after{content:"";position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;background:url(../images/page-minor-geography.jpg),url(../images/page-minor-gisci.jpg),url(../images/page-geog-697.jpg),url(../images/page-bs-sample-sequence.jpg);background-size:0 0;background-repeat:no-repeat} /* zero-size backgrounds preload all four photos so none flashes blank on first rotation */
+.abovefold .header-logo a,.abovefold .tagline{color:#fff}
+.abovefold .tagline{font-weight:700}
+.header-logo a:hover,.header-logo a:focus{color:#13294b}
+
+/* Main navbar: Navy */
+.navbar-default,#nav.navbar-default{background-color:#13294b;border-color:#13294b}
+.navbar-default .navbar-collapse,.navbar-default .navbar-form{border-color:#13294b}
+.navbar-default .navbar-nav>li>a{color:#fff}
+.navbar-default .navbar-nav>li>a:hover,.navbar-default .navbar-nav>li.active>a:hover,.navbar-default .navbar-nav>li>a:focus,
+.navbar-default .navbar-nav>.open>a,.navbar-default .navbar-nav>.open>a:hover,.navbar-default .navbar-nav>.open>a:focus,
+.navbar-default .navbar-toggle:hover,.navbar-default .navbar-toggle:focus{background-color:#2c5080;color:#fff}
+.navbar-default .navbar-toggle{border-color:#4b9cd3}
+
+/* Dropdowns and mega menu: Navy panel, Bolin Creek hover */
+#menu-geography-main-menu .dropdown-menu{background-color:#13294b;border-color:#13294b}
+.dropdown-menu>li>a:hover,.dropdown-menu>li>a:focus{background-color:#2c5080;color:#fff}
+.mega-menu .mega-heading a,.mock-banner a{color:#b7d7ed!important}
+
+/* Old theme green on links and accents */
+.text-primary,.btn-link,.pagination>li>a,.pagination>li>span{color:#007fae}
+a:hover,a:focus{color:#13294b}
+.bg-primary,.btn-primary,.btn-primary:hover,.btn-primary:focus,.label-primary,
+.nav-pills>li.active>a,.nav-pills>li.active>a:hover,.nav-pills>li.active>a:focus,.nav-tabs li a:hover{background-color:#13294b;border-color:#13294b}
+.panel-primary{border-color:#13294b}
+
+/* Footer is dark (#26282b): light-blue links */
+footer.content-info a,footer .widget ul li a,footer .widget ul li a:link,footer .widget ul>li:last-child a,footer ol.vcalendar li a{color:#b7d7ed}
+footer.content-info a:hover,footer .widget ul>li a:hover{color:#fff}
+
+/* Award amount line (Awards and Scholarships) */
+.mock-award-amount{margin:-4px 0 8px;color:#13294b;font-size:16px}
+
+/* Header photo credits in the footer */
+.mock-photo-credit{font-size:12px;line-height:1.5;color:#ccc;margin:0 0 6px}
+.mock-photo-credit a{color:#b7d7ed}
+
+/* ---- Department sections and News (built from geography.unc.edu and the GIS@UNC newsletter) ---- */
+.mock-post-meta{font-size:14px;color:#505962;border-bottom:1px solid #e1e1e1;padding-bottom:10px;margin:-10px 0 22px}
+.mock-post-kicker{color:#13294b;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+.mock-post-back{margin-top:28px;font-weight:700}
+.mock-news-date{display:block;font-style:normal;font-size:12px;color:#13294b;text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.mock-news-noimg{display:flex!important;align-items:center;justify-content:center;height:170px;background:#13294b;color:#fff!important;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:15px!important;text-align:center;padding:0 16px!important;border-bottom:4px solid #4b9cd3}
+.mock-pair-imgs{display:flex;gap:10px}
+main figure.mock-pair img.img-responsive{width:calc(50% - 5px);aspect-ratio:auto;object-fit:contain;margin:0}
+main figure.mock-figure-natural img.img-responsive{max-height:520px;width:auto;max-width:100%}
+.mock-event-list{list-style:none;padding:0}
+.mock-event-list li{border-left:4px solid #4b9cd3;background:#f4f8fb;padding:10px 16px;margin-bottom:12px;line-height:1.5}
+.mock-event-when{font-size:14px;color:#505962}
+main table.mock-schedule td:first-child{width:auto}
+main table.mock-course-table td:first-child{white-space:nowrap}
