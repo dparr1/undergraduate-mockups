@@ -84,12 +84,10 @@ def faculty_keys(root):
 
 
 def alumni(root):
+    sys.path.insert(0, HERE)
+    import alumni as A
     b = open(os.path.join(root, "graduate-recent-alumni.html"), encoding="utf-8").read()
-    out = set()
-    for y, name in re.findall(r"<td[^>]*>\s*(20\d\d)\s*</td>\s*<td[^>]*>(.*?)</td>", b, re.S):
-        last = re.sub(r"<[^>]+>", "", name).split(",")[0]
-        out.add((int(y), fold(last)))
-    return out
+    return {(y,) + advisor_key(name) for y, name, _ in A.parse(b)}  # (year, last name, first initial)
 
 
 def advisor_key(a):
@@ -107,7 +105,7 @@ def is_geography(r, fac, alum):
     if r.get("grad_year") not in YEARS:
         return False
     chair = advisor_key(r["advisors"][0]) if r.get("advisors") else None
-    return chair in fac or (r["grad_year"], fold(r["author"].split(",")[0])) in alum
+    return chair in fac or (r["grad_year"],) + advisor_key(r["author"]) in alum
 
 
 def person(name):
@@ -144,45 +142,56 @@ def nice_title(t):
                     for i, w in enumerate(words))
 
 
-def render(root, kind="Dissertation"):
-    """The Recent Dissertations page body, newest first."""
+SECTIONS = [("Dissertation", "dissertations", "PhD Dissertations", "Doctoral dissertation"),
+            ("Masters Thesis", "theses", "Master&rsquo;s Theses", "Master&rsquo;s thesis")]
+
+
+def entry(root, r, names, kind_label):
     e = lambda x: html.escape(x or "", quote=True)  # noqa: E731
+    link = f'https://doi.org/{r["doi"]}'
+    year = r["grad_year"]
+    img = thumb(root, r)
+    parts = ['<article class="mock-pub mock-thesis">']
+    if img:
+        parts.append(f'<div class="mock-pub-thumb"><a href="{link}" tabindex="-1" aria-hidden="true">'
+                     f'<img alt="" loading="lazy" src="{img}"/></a></div>')
+    parts.append(f'<h3 class="mock-pub-title"><a href="{link}">{e(r["title"])}</a></h3>')
+    chair = names.get(advisor_key(r["advisors"][0])) if r.get("advisors") else None
+    meta = f'{e(person(r["author"]))}, {e(r.get("degree") or "")}, {year}'.replace(", , ", ", ")
+    parts.append(f'<p class="mock-pub-venue">{meta}' + (f'<br/>Advisor: {e(chair)}' if chair else "") + "</p>")
+    if r.get("abstract"):
+        parts.append(f'<details class="mock-pub-abstract"><summary>Abstract</summary><p>{e(r["abstract"])}</p></details>')
+    parts.append(f'<p class="mock-pub-citation">{e(person(r["author"]))}. ({year}). <em>{e(r["title"])}</em> '
+                 f'[{kind_label}, University of North Carolina at Chapel Hill]. '
+                 f'Carolina Digital Repository. <a href="{link}">{link}</a></p>')
+    parts.append("</article>")
+    return "\n".join(parts)
+
+
+def render(root):
+    """The Recent Dissertations and Theses page body: one section per degree type, newest first."""
     if not os.path.exists(DATA):
         return None
     recs = json.load(open(DATA, encoding="utf-8"))["records"].values()
     names = roster_names(root)
     fac, alum = set(names), alumni(root)
-    recs = [dict(r, title=nice_title(r["title"])) for r in recs]
-    rows = sorted((r for r in recs if r["type"] == kind and is_geography(r, fac, alum)),
-                  key=lambda r: (-r["grad_year"], fold(r["author"])))
-    out = [f'<p>Doctoral dissertations completed in the Department of Geography in {YEARS[-1]} and {YEARS[0]}. '
-           'Each links to its full text in the <a href="https://cdr.lib.unc.edu/">Carolina Digital Repository</a>.</p>']
-    for year in YEARS:
-        group = [r for r in rows if r["grad_year"] == year]
-        if not group:
-            continue
-        out.append(f'<h2>{year}</h2>\n<div class="mock-pubs">')
-        for r in group:
-            link = f'https://doi.org/{r["doi"]}'
-            img = thumb(root, r)
-            parts = ['<article class="mock-pub mock-thesis">']
-            if img:
-                parts.append(f'<div class="mock-pub-thumb"><a href="{link}" tabindex="-1" aria-hidden="true">'
-                             f'<img alt="" loading="lazy" src="{img}"/></a></div>')
-            parts.append(f'<h3 class="mock-pub-title"><a href="{link}">{e(r["title"])}</a></h3>')
-            chair = names.get(advisor_key(r["advisors"][0])) if r.get("advisors") else None
-            meta = f'{e(person(r["author"]))}, {e(r.get("degree") or TYPES[kind])}, {year}'
-            parts.append(f'<p class="mock-pub-venue">{meta}' + (f'<br/>Advisor: {e(chair)}' if chair else "") + "</p>")
-            if r.get("abstract"):
-                parts.append(f'<details class="mock-pub-abstract"><summary>Abstract</summary><p>{e(r["abstract"])}</p></details>')
-            parts.append(f'<p class="mock-pub-citation">{e(person(r["author"]))}. ({year}). <em>{e(r["title"])}</em> '
-                         f'[Doctoral dissertation, University of North Carolina at Chapel Hill]. '
-                         f'Carolina Digital Repository. <a href="{link}">{link}</a></p>')
-            parts.append("</article>")
-            out.append("\n".join(parts))
+    recs = [dict(r, title=nice_title(r["title"])) for r in recs if is_geography(r, fac, alum)]
+    groups = [(sid, head, label, sorted((r for r in recs if r["type"] == kind),
+                                        key=lambda r: (-r["grad_year"], fold(r["author"]))))
+              for kind, sid, head, label in SECTIONS]
+    groups = [g for g in groups if g[3]]
+    out = [f'<p>PhD dissertations and master&rsquo;s theses completed in the Department of Geography and Environment '
+           f'in {YEARS[-1]} and {YEARS[0]}. Each links to its full text in the '
+           '<a href="https://cdr.lib.unc.edu/">Carolina Digital Repository</a>.</p>']
+    if not groups:
+        return "\n".join(out + ["<p>None found yet.</p>"])
+    out.append('<nav class="mock-course-levels" aria-label="Sections">'
+               + "".join(f'<a href="#{sid}">{head} <span>{len(rows)}</span></a>' for sid, head, _, rows in groups)
+               + "</nav>")
+    for sid, head, label, rows in groups:
+        out.append(f'<h2 class="mock-course-level" id="{sid}">{head}</h2>\n<div class="mock-pubs">')
+        out.extend(entry(root, r, names, label) for r in rows)
         out.append("</div>")
-    if not rows:
-        out.append("<p>No dissertations found yet.</p>")
     return "\n".join(out)
 
 

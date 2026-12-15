@@ -28,6 +28,10 @@ import publications  # noqa: E402
 import courses  # noqa: E402
 import a11y  # noqa: E402
 import theses  # noqa: E402
+import alumni  # noqa: E402
+import about  # noqa: E402
+import mvv  # noqa: E402
+import visiting  # noqa: E402
 
 ROOT = sys.argv[1]
 NAV_ONLY = sys.argv[2:3] == ["--nav-only"]
@@ -109,7 +113,7 @@ SECTIONS = [
                  P("Geography Graduate Handbook", "graduate-handbook.html", "grad-handbook"),
                  P("Awards and Fellowships", "graduate-awards-fellowships.html", "grad-awards")]),
              P("Recent Alumni", "graduate-recent-alumni.html", "recent-alumni"),
-             P("Recent Dissertations", "graduate-recent-dissertations.html", "dissertations"),
+             P("Recent Dissertations and Theses", "graduate-recent-dissertations.html", "dissertations"),
              P("Dual Bachelor’s–Master’s Degree", "graduate-dual-degree.html", "dual-degree"),
              G("Courses", "courses-graduate.html", [
                  P("Graduate Courses", "courses-graduate.html", "courses-graduate"),
@@ -290,6 +294,14 @@ def convert(main, key):
         h = people_photo(h)
     if key in courses.PAGES:
         h = courses.render(h, key)
+    if key == "recent-alumni":
+        h = alumni.render(h)
+    if key == "about":
+        h = about.body()
+    if key == "vision":
+        h = mvv.body()
+    if key == "visiting":
+        h = visiting.body()
     if key == "staff":
         h = faculty.render_staff(h)
     if key == "grad-students":
@@ -556,6 +568,14 @@ def main():
                     s = people_photo(s)
                 if node.key in courses.PAGES:
                     s = courses.page(s, node.key)
+                if node.key == "recent-alumni":
+                    s = alumni.page(s)
+                if node.key == "about":
+                    s = about.page(s)
+                if node.key == "vision":
+                    s = mvv.page(s)
+                if node.key == "visiting":
+                    s = visiting.page(s)
                 if pub_body is not None:
                     bs = s.index('<div id="parent-fieldname-text">') + len('<div id="parent-fieldname-text">')
                     be = s.rindex("</div></main>")

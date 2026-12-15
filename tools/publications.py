@@ -91,8 +91,13 @@ def save(d):
     os.replace(tmp, DATA)
 
 
+# The last commit whose People and Publications pages are still in the live site's format (tables and
+# plain citations).  Later commits hold this builder's own card layouts, which these parsers don't read.
+LIVE_REF = "22c80ba"
+
+
 def git_show(root, path):
-    return subprocess.run(["git", "-C", root, "show", f"HEAD:{path}"], capture_output=True, check=True).stdout.decode("utf-8")
+    return subprocess.run(["git", "-C", root, "show", f"{LIVE_REF}:{path}"], capture_output=True, check=True).stdout.decode("utf-8")
 
 
 def body_of(page):

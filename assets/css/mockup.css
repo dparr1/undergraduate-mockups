@@ -341,3 +341,77 @@ a.list-group-item.active:hover,a.list-group-item.active:focus,.panel-primary>.pa
 .widget ul li a:hover,.widget ul li a:focus,.widget ul li a:active{color:#13294b!important}
 /* keyboard focus stays visible on the custom tabs, cards and buttons */
 .mock-term-tabs a:focus-visible,a.mock-gift-btn:focus-visible,.mock-course-levels a:focus-visible,.mock-fac-card a:focus-visible,.mock-pub a:focus-visible{outline:3px solid #13294b;outline-offset:2px}
+
+/* Recent Alumni: placement stats and a card grid per graduating class */
+.mock-alum-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;list-style:none;padding:0;margin:0 0 24px}
+.mock-alum-stats li{background:#f4f8fb;border-top:4px solid #4b9cd3;padding:14px 16px;font-size:15px;color:#13294b;line-height:1.3}
+.mock-alum-stats strong{display:block;font-family:'Libre Franklin',sans-serif;font-size:30px;font-weight:800;line-height:1.1;color:#13294b}
+.mock-alum-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:0 0 28px}
+.mock-alum{background:#fff;border:1px solid #e1e1e1;border-left:4px solid #13294b;padding:14px 16px}
+main h3.mock-alum-name{font-size:17px;font-weight:700;line-height:1.3;color:#13294b;margin:0 0 6px}
+main p.mock-alum-role{font-size:15px;font-weight:600;line-height:1.35;color:#222;margin:0 0 2px}
+main p.mock-alum-org{font-size:15px;line-height:1.35;color:#505962;margin:0}
+
+/* About the Department: lead, history timeline, pull quote, research-area cards */
+main p.mock-lead{font-size:20px;line-height:1.5;color:#13294b;margin:0 0 26px}
+.mock-about-photo{float:left;margin:4px 24px 16px 0;max-width:300px}
+.mock-about-photo-right{float:right;margin:4px 0 16px 24px}
+.mock-about-photo img{display:block;width:100%;height:auto}
+.mock-timeline{list-style:none;padding:0;margin:0 0 28px;display:flow-root;border-left:3px solid #4b9cd3}
+.mock-timeline li{position:relative;padding:0 0 14px 22px}
+.mock-timeline li::before{content:"";position:absolute;left:-8px;top:5px;width:13px;height:13px;border-radius:50%;background:#13294b;border:2px solid #fff}
+.mock-timeline-year{display:block;font-family:'Libre Franklin',sans-serif;font-weight:800;font-size:15px;color:#13294b}
+.mock-timeline p{margin:2px 0 0}
+blockquote.mock-pullquote{clear:both;margin:20px 0 30px;padding:18px 24px;border-left:6px solid #4b9cd3;background:#f4f8fb;font-size:22px;font-weight:700;line-height:1.4;color:#13294b}
+.mock-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:0 0 20px}
+.mock-area{background:#fff;border:1px solid #e1e1e1;border-top:4px solid #13294b;padding:16px 18px}
+main .mock-area h3{font-size:18px;line-height:1.3;margin:0 0 8px}
+main .mock-area h3 a{color:#13294b;text-decoration:none}
+main .mock-area h3 a:hover,main .mock-area h3 a:focus{color:#007fae;text-decoration:underline}
+.mock-area p{font-size:15px;line-height:1.5;margin:0 0 8px}
+main p.mock-area-people{font-size:14px;color:#505962;margin:0}
+.mock-area-people span{font-weight:700;color:#13294b}
+@media (max-width:767px){.mock-about-photo,.mock-about-photo-right{float:none;margin:0 0 16px;max-width:100%}}
+
+/* Mission, Vision and Values: pale brand-color panels with dark text; color carried by edge, icon and heading */
+.mock-mvv{display:grid;gap:18px;margin:0 0 24px}
+.mock-mvv-panel{display:flex;gap:22px;align-items:flex-start;padding:24px 28px;border-radius:4px;border-left:10px solid;color:#1f2933;box-shadow:0 2px 8px rgba(19,41,75,.08)}
+.mock-mvv-icon{flex:0 0 auto;width:60px;height:60px;padding:12px;border-radius:50%;color:#fff}
+main .mock-mvv-panel h2{font-size:30px;font-weight:800;line-height:1.1;margin:0 0 10px}
+main p.mock-mvv-tag{margin:0 0 2px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1f2933}
+main p.mock-mvv-text{font-size:19px;line-height:1.6;margin:0;color:#1f2933}
+.mock-mvv-mission{background:#eef1f6;border-color:#13294b}
+.mock-mvv-mission .mock-mvv-icon{background:#13294b}
+main .mock-mvv-mission h2{color:#13294b}
+.mock-mvv-vision{background:#e6f1fa;border-color:#4b9cd3}
+.mock-mvv-vision .mock-mvv-icon{background:#2c5080}
+main .mock-mvv-vision h2{color:#2c5080}
+.mock-mvv-values{background:#f4e8dd;border-color:#00594c}
+.mock-mvv-values .mock-mvv-icon{background:#00594c}
+main .mock-mvv-values h2{color:#00594c}
+.mock-mvv-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:16px 0 0}
+.mock-mvv-chips li{padding:5px 14px;border-radius:999px;background:#00594c;color:#fff;font-weight:700;font-size:14px}
+@media (max-width:767px){.mock-mvv-panel{flex-direction:column;gap:12px;padding:22px 20px}main p.mock-mvv-text{font-size:17px}}
+
+/* Visiting the Department: planning box, visit-type cards (shares .mock-mvv-icon/.mock-mvv-tag), name callout */
+.mock-visit-plan{background:#e6f1fa;border-top:4px solid #4b9cd3;padding:18px 24px 8px;margin:0 0 28px}
+main .mock-visit-plan h2{margin:0 0 8px;color:#13294b;font-size:22px}
+.mock-visit-plan ul{margin:0 0 10px;padding-left:20px}
+.mock-visit-plan li{margin:0 0 6px}
+.mock-visits{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:0 0 30px}
+.mock-visit{border-top:8px solid;border-radius:4px;padding:20px 20px 10px;color:#1f2933;box-shadow:0 2px 8px rgba(19,41,75,.08)}
+.mock-visit .mock-mvv-icon{width:52px;height:52px;padding:11px;margin:0 0 10px}
+main .mock-visit h3{font-size:21px;font-weight:800;margin:0 0 10px}
+.mock-visit p{font-size:15px;line-height:1.6;color:#1f2933}
+.mock-visit-daily{background:#eef1f6;border-color:#13294b}
+.mock-visit-daily .mock-mvv-icon{background:#13294b}
+main .mock-visit-daily h3{color:#13294b}
+.mock-visit-short{background:#e6f1fa;border-color:#4b9cd3}
+.mock-visit-short .mock-mvv-icon{background:#2c5080}
+main .mock-visit-short h3{color:#2c5080}
+.mock-visit-semester{background:#f4e8dd;border-color:#00594c}
+.mock-visit-semester .mock-mvv-icon{background:#00594c}
+main .mock-visit-semester h3{color:#00594c}
+.mock-callout{clear:both;background:#f4e8dd;border-left:6px solid #00594c;padding:16px 22px 6px;margin:16px 0 24px}
+main .mock-callout h3{font-size:18px;color:#00594c;margin:0 0 8px}
+.mock-callout p{color:#1f2933}

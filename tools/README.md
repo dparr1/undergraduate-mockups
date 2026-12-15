@@ -16,6 +16,10 @@ course pages (`UG_COURSES` in `build.py`) to their Courses group.
 | `faculty.py` | Turns the live Faculty, Staff, Emeritus, Adjunct and Graduate Students tables into card directories (after emes.unc.edu/faculty/). Faculty gets a Faculty Type filter. `OVERRIDES` corrects details the live pages get wrong |
 | `courses.py` | The five course-list pages: brings them in line with the UNC catalog (dropped, renumbered and retitled courses, plus missing ones) and lays them out as course cards grouped by level. Per-page intro text is in `INTROS` |
 | `catalog_geog.json` | Snapshot of the GEOG courses in the UNC catalog (catalog.unc.edu/courses/geog/), used by `courses.py` |
+| `about.py` | About the Department page body (intro, history timeline, research areas), edited from the live text. Edit it here; rebuilds keep it |
+| `mvv.py` | Mission, Vision and Values page: the three statements as colored panels in UNC brand colors |
+| `visiting.py` | Visiting the Department page: planning links, colored cards for each kind of visit, and the Carolina Hall history |
+| `alumni.py` | Recent Alumni page: the live PhD placement table as stats, year links and a card grid per graduating class |
 | `a11y.py` | Accessibility fixes run on every page as the last build step: alt text for copied photos (`ALT`), descriptive text for "here" links (`LINKS`), `aria-level` where headings skip a level, header rows for tables, unique ids, and names for icon-only links |
 | `theses.py` | `python -I theses.py fetch ..` harvests recent Geography theses and dissertations from the Carolina Digital Repository (through DataCite and each record's landing page) into `theses.json` |
 | `events.py` | Upcoming events for the Events page. Edit the `UPCOMING` list; past dates drop off at the next build |
