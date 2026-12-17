@@ -415,3 +415,11 @@ main .mock-visit-semester h3{color:#00594c}
 .mock-callout{clear:both;background:#f4e8dd;border-left:6px solid #00594c;padding:16px 22px 6px;margin:16px 0 24px}
 main .mock-callout h3{font-size:18px;color:#00594c;margin:0 0 8px}
 .mock-callout p{color:#1f2933}
+
+/* Four-photo strip (Undergraduate Courses under 400) */
+.mock-photo-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 20px}
+.mock-photo-strip img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:2px}
+@media (max-width:767px){.mock-photo-strip{grid-template-columns:repeat(2,1fr)}}
+.mock-photo-strip.mock-photo-strip-3{grid-template-columns:repeat(3,1fr)}
+.mock-photo-strip.mock-photo-strip-3 img{aspect-ratio:4/3}
+@media (max-width:767px){.mock-photo-strip.mock-photo-strip-3{grid-template-columns:1fr}}
