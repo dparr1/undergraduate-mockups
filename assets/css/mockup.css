@@ -32,6 +32,8 @@
 .mock-draft-inline{background:#fff8d6;border:1px dashed #c9a400;padding:0 4px}
 .mock-person{overflow:hidden;margin:10px 0 18px}
 .mock-person img{float:left;width:110px;margin:0 16px 8px 0}
+.mock-grad-contact{clear:both;border-top:1px solid #e1e1e1;margin-top:32px;padding-top:6px}
+.mock-grad-contact h2{font-size:1.3em}
 .mock-video{position:relative;padding-bottom:56.25%;height:0;margin-bottom:18px}
 .mock-video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .mock-compare th{width:20%}
