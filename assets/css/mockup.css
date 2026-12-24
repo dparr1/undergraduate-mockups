@@ -434,3 +434,48 @@ main h1,main h2,main h3,main h4,main h5,main h6{line-height:1.25}
 main td,main th,main caption,main figcaption,.sidebar a,aside a,.mock-sectionnav a{line-height:1.45}
 footer.content-info p,footer.content-info li,footer.content-info address{line-height:1.6}
 .mock-card strong{line-height:1.3}.mock-card span{line-height:1.45}
+
+/* Introductory course landing pages (2026-12-24) */
+main .mock-intro-hook{font-size:20px;line-height:1.5;color:#13294b;max-width:40em;margin:0 0 20px}
+.mock-intro-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start;margin:0 0 28px}
+@media (max-width:767px){.mock-intro-hero{grid-template-columns:1fr}}
+.mock-intro-photo{margin:0}
+.mock-intro-photo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px}
+main .mock-intro-photo figcaption{font-size:13px;line-height:1.45;color:#333;padding-top:8px}
+.mock-intro-photo .mock-credit{font-size:12px;color:#666}
+.mock-intro-facts{background:#eef1f6;border-top:6px solid #13294b;border-radius:4px;padding:16px 18px 6px;margin:0;font-size:15px}
+.mock-intro-facts dt{font-family:'Libre Franklin',sans-serif;font-weight:700;color:#13294b;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 2px}
+.mock-intro-facts dd{margin:0 0 12px;line-height:1.45;font-size:15px}
+.mock-intro-facts ul{margin:0;padding-left:18px}
+main .mock-intro-facts li,main .mock-intro-facts dd{font-size:15px;line-height:1.45}
+.mock-chip{display:inline-block;background:#fff;border:1px solid #4b9cd3;color:#13294b;border-radius:12px;padding:1px 9px;font-size:12px;font-weight:700;margin:2px 4px 2px 0;line-height:1.6;text-decoration:none}
+a.mock-chip:hover,a.mock-chip:focus{background:#4b9cd3;color:#fff;text-decoration:none}
+.mock-chip-none{border-color:#ccc;color:#666;font-weight:400}
+.mock-intro-explore li{margin-bottom:6px}
+.mock-testimonial{display:flex;gap:18px;align-items:flex-start;background:#f4e8dd;border-left:6px solid #00594c;border-radius:4px;padding:18px 22px;margin:0 0 20px}
+.mock-testimonial-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:0 0 96px}
+.mock-testimonial-label{display:block;font-family:'Libre Franklin',sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#00594c;margin-bottom:4px}
+.mock-testimonial blockquote{border:0;margin:0 0 8px;padding:0}
+main .mock-testimonial blockquote p{font-size:19px;line-height:1.5;font-style:italic;color:#1f2933;margin:0}
+main .mock-testimonial figcaption{font-size:14px;line-height:1.45;color:#333}
+.mock-testimonial .mock-credit{font-size:12px;color:#666}
+.mock-testimonial-placeholder{background:#fff;border:2px dashed #b8c4d6;border-left:6px solid #4b9cd3}
+.mock-testimonial-placeholder .mock-testimonial-label{color:#2c5080}
+main .mock-testimonial-placeholder p{font-size:15px;margin:0}
+.mock-intro-next{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 24px}
+.mock-intro-next .mock-card{margin:0;min-height:0;text-decoration:none}
+main h2.mock-intro-group{font-size:22px;color:#13294b;border-bottom:2px solid #4b9cd3;padding-bottom:6px;margin:32px 0 16px}
+.mock-intro-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin:0 0 10px}
+a.mock-intro-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e1e1e1;border-radius:4px;overflow:hidden;color:#1f2933;text-decoration:none;transition:box-shadow .15s,transform .15s}
+a.mock-intro-card:hover,a.mock-intro-card:focus{box-shadow:0 4px 14px rgba(19,41,75,.18);transform:translateY(-2px);text-decoration:none;color:#1f2933}
+.mock-intro-card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.mock-intro-card-body{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px;flex:1}
+.mock-intro-card-code{font-size:13px;font-weight:700;color:#4b9cd3;letter-spacing:.03em}
+.mock-intro-card strong{font-size:17px;line-height:1.3;color:#13294b}
+.mock-intro-card-text{font-size:14px;line-height:1.45;color:#505962}
+.mock-intro-card-tags{margin-top:auto;padding-top:6px}
+.mock-intro-table th[scope=row]{font-weight:400}
+.mock-intro-table th[scope=row] a{font-weight:700}
+a.mock-course-more{display:inline-block;margin-top:6px;font-size:15px;font-weight:700}
+main p.mock-intro-note{background:#eef1f6;border-left:4px solid #4b9cd3;padding:10px 14px;font-size:16px}
+.mock-card-feature{border-top-color:#13294b;background:#eef1f6}
