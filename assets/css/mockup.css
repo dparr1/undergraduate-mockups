@@ -479,3 +479,7 @@ a.mock-intro-card:hover,a.mock-intro-card:focus{box-shadow:0 4px 14px rgba(19,41
 a.mock-course-more{display:inline-block;margin-top:6px;font-size:15px;font-weight:700}
 main p.mock-intro-note{background:#eef1f6;border-left:4px solid #4b9cd3;padding:10px 14px;font-size:16px}
 .mock-card-feature{border-top-color:#13294b;background:#eef1f6}
+main table.mock-intro-table th,main table.mock-intro-table td{font-size:15px;text-transform:none;letter-spacing:0;vertical-align:top;padding:8px 10px}
+main table.mock-intro-table th[scope=row]{width:46%}
+main table.mock-intro-table thead th{font-size:13px;white-space:normal}
+main table.mock-intro-table td{white-space:nowrap}
